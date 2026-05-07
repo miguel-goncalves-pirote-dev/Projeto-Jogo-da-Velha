@@ -1,10 +1,14 @@
 import tkinter as tk
 
 jogador_atual = "X"
+proximo_inicio = "O"
+pontos_jx = 0
+pontos_jy = 0
 
 def jogar():
     frame_inicial.pack_forget()
     frame_tabuleiro.pack()
+    frame_info.pack(pady=10)
 
 def verificar_vitoria():
     for i in range(3):
@@ -30,6 +34,13 @@ def verificar_empate():
                 return False
     return True
 
+def atualizar_vez():
+    lbl_vez.config(text=f"Vez do jogador: {jogador_atual}")
+
+
+def atualizar_placar():
+    lbl_placar.config(text=f"{pontos_jx} x {pontos_jy}")
+
 def mostrar_tela_final(mensagem):
         for widget in frame_final.winfo_children():
             widget.destroy()
@@ -50,13 +61,20 @@ def mostrar_tela_final(mensagem):
         btn_sair.pack(side="left", padx=20)
         
         frame_tabuleiro.pack_forget()
+        frame_info.pack_forget()
         frame_final.pack()
     
 def clicar(i, j):
-    global jogador_atual
+    global jogador_atual, pontos_jx, pontos_jy
     botoes[i][j].config(text=jogador_atual, state="disabled")
 
     if verificar_vitoria():
+        if jogador_atual == "X":
+            pontos_jx += 1
+        else:
+            pontos_jy += 1
+        
+        atualizar_placar()
         mostrar_tela_final(f"Jogador {jogador_atual} venceu!")
         return
 
@@ -69,25 +87,41 @@ def clicar(i, j):
     else:
         jogador_atual = "X"
 
+    atualizar_vez()
+
 def reiniciar():
+    global jogador_atual, proximo_inicio
+    jogador_atual = proximo_inicio
+    atualizar_vez()
+
+    if proximo_inicio == "X":
+        proximo_inicio = "O"
+    else:
+        proximo_inicio = "X"
+
     for i in range(3):
         for j in range(3):
             botoes[i][j].config(text="", state="normal")
     frame_final.pack_forget()
     frame_tabuleiro.pack()
+    frame_info.pack()
 
 def sair():
     frame_final.pack_forget()
     frame_inicial.pack()
-    global jogador_atual
+    global jogador_atual, pontos_jx, pontos_jy, proximo_inicio
     jogador_atual = "X"
+    proximo_inicio = "O"
+    pontos_jx = 0
+    pontos_jy = 0
+    lbl_placar.config(text=f"{pontos_jx} x {pontos_jy}")
     for i in range(3):
         for j in range(3):
             botoes[i][j].config(text="", state="normal")
 
 root = tk.Tk()
 root.title("Jogo da Velha")
-root.geometry("400x400")
+root.geometry("500x600")
 
 frame_inicial = tk.Frame(root)
 frame_inicial.pack()
@@ -108,6 +142,14 @@ for i in range(3):
         btn_tabuleiro.grid(row=i, column=j)
         linha.append(btn_tabuleiro)
     botoes.append(linha)
+
+frame_info = tk.Frame(root)
+
+lbl_vez = tk.Label(frame_info, text=f"Vez do Jogador {jogador_atual}", font=("Arial, 40"))
+lbl_vez.pack()
+
+lbl_placar = tk.Label(frame_info, text=f"{pontos_jx} x {pontos_jy}", font=("Arial, 50"))
+lbl_placar.pack()
 
 frame_final = tk.Frame(root)
 

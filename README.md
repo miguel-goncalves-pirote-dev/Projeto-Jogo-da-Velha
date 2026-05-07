@@ -16,8 +16,14 @@ O objetivo é praticar lógica de programação e uso de bibliotecas gráficas.
 - Verificação automática de vitória e empate
 - Interface simples e intuitiva
 
+## Novidades
+
+- Placar de vitórias que que reinicia somente quando voltar ao menu principal
+- Texto identificando de qual jogador é a vez
+- Alternância correta (primeiro jogo começa com X, o segundo com O e assim sucessivamente)
+
 ## Próximos passos
 
-- Adicionar placar de vitória
-- Criar modo contra máquina (IA).
+- Adicionar placar de vitória - FEITO
+- Criar modo contra máquina (IA)
 - Melhorar design visual
